@@ -1,0 +1,2108 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "64a78d0b",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Unnamed: 0</th>\n",
+       "      <th>Time</th>\n",
+       "      <th>Season</th>\n",
+       "      <th>Day_of_the_week</th>\n",
+       "      <th>DHI</th>\n",
+       "      <th>DNI</th>\n",
+       "      <th>GHI</th>\n",
+       "      <th>Wind_speed</th>\n",
+       "      <th>Humidity</th>\n",
+       "      <th>Temperature</th>\n",
+       "      <th>PV_production</th>\n",
+       "      <th>Wind_production</th>\n",
+       "      <th>Electric_demand</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>0</td>\n",
+       "      <td>2019-01-01-T00:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2810</td>\n",
+       "      <td>22216</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>1</td>\n",
+       "      <td>2019-01-01-T00:05</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2862</td>\n",
+       "      <td>22106</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>2</td>\n",
+       "      <td>2019-01-01-T00:10</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.194</td>\n",
+       "      <td>1.78</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2916</td>\n",
+       "      <td>22130</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>3</td>\n",
+       "      <td>2019-01-01-T00:15</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.344</td>\n",
+       "      <td>1.74</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2920</td>\n",
+       "      <td>22040</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>4</td>\n",
+       "      <td>2019-01-01-T00:20</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>56.440</td>\n",
+       "      <td>1.72</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2902</td>\n",
+       "      <td>21963</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   Unnamed: 0               Time  Season  Day_of_the_week  DHI  DNI  GHI  \\\n",
+       "0           0  2019-01-01-T00:00       1                1  0.0  0.0  0.0   \n",
+       "1           1  2019-01-01-T00:05       1                1  0.0  0.0  0.0   \n",
+       "2           2  2019-01-01-T00:10       1                1  0.0  0.0  0.0   \n",
+       "3           3  2019-01-01-T00:15       1                1  0.0  0.0  0.0   \n",
+       "4           4  2019-01-01-T00:20       1                1  0.0  0.0  0.0   \n",
+       "\n",
+       "   Wind_speed  Humidity  Temperature  PV_production  Wind_production  \\\n",
+       "0        2.88    56.036         1.82              0             2810   \n",
+       "1        2.88    56.036         1.82              0             2862   \n",
+       "2        2.88    56.194         1.78              0             2916   \n",
+       "3        2.88    56.344         1.74              0             2920   \n",
+       "4        2.84    56.440         1.72              0             2902   \n",
+       "\n",
+       "   Electric_demand  \n",
+       "0            22216  \n",
+       "1            22106  \n",
+       "2            22130  \n",
+       "3            22040  \n",
+       "4            21963  "
+      ]
+     },
+     "execution_count": 1,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "grid_data = pd.read_csv(r\"C:\\DATA ANALYSIS AND DATA SCIENCE PROJECTS\\Multi Scale Energy Stress Analysis\\data\\ca_grid_dataset.csv\")\n",
+    "grid_data.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "dc8bb386",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Index(['Unnamed: 0', 'Time', 'Season', 'Day_of_the_week', 'DHI', 'DNI', 'GHI',\n",
+       "       'Wind_speed', 'Humidity', 'Temperature', 'PV_production',\n",
+       "       'Wind_production', 'Electric_demand'],\n",
+       "      dtype='object')"
+      ]
+     },
+     "execution_count": 2,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_data.columns"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "65c83e27",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "if 'Unnamed: 0' in grid_data.columns:\n",
+    "    grid_data = grid_data.drop(columns=['Unnamed: 0'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "fe663cf3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#Separate Date and Time\n",
+    "grid_data['Time'] = pd.to_datetime(grid_data['Time'], format='%Y-%m-%d-T%H:%M')\n",
+    "grid_data['Date'] = grid_data['Time'].dt.date\n",
+    "grid_data['Clock_Time'] = grid_data['Time'].dt.time"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "aa302b5a",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Time</th>\n",
+       "      <th>Season</th>\n",
+       "      <th>Day_of_the_week</th>\n",
+       "      <th>DHI</th>\n",
+       "      <th>DNI</th>\n",
+       "      <th>GHI</th>\n",
+       "      <th>Wind_speed</th>\n",
+       "      <th>Humidity</th>\n",
+       "      <th>Temperature</th>\n",
+       "      <th>PV_production</th>\n",
+       "      <th>Wind_production</th>\n",
+       "      <th>Electric_demand</th>\n",
+       "      <th>Date</th>\n",
+       "      <th>Clock_Time</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>2019-01-01 00:00:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2810</td>\n",
+       "      <td>22216</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:00:00</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2019-01-01 00:05:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2862</td>\n",
+       "      <td>22106</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:05:00</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                 Time  Season  Day_of_the_week  DHI  DNI  GHI  Wind_speed  \\\n",
+       "0 2019-01-01 00:00:00       1                1  0.0  0.0  0.0        2.88   \n",
+       "1 2019-01-01 00:05:00       1                1  0.0  0.0  0.0        2.88   \n",
+       "\n",
+       "   Humidity  Temperature  PV_production  Wind_production  Electric_demand  \\\n",
+       "0    56.036         1.82              0             2810            22216   \n",
+       "1    56.036         1.82              0             2862            22106   \n",
+       "\n",
+       "         Date Clock_Time  \n",
+       "0  2019-01-01   00:00:00  \n",
+       "1  2019-01-01   00:05:00  "
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_data.head(2)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "ff410b0f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "season_map = {1: 'Winter', 2: 'Spring', 3: 'Summer', 4: 'Autumn'}\n",
+    "grid_data['Season_Name'] = grid_data['Season'].map(season_map)\n",
+    "grid_data['Day_Name'] = grid_data['Time'].dt.day_name()\n",
+    "grid_data = grid_data.drop(columns=['Day_of_the_week'], errors='ignore')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "a52b0a31",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Time</th>\n",
+       "      <th>Season</th>\n",
+       "      <th>DHI</th>\n",
+       "      <th>DNI</th>\n",
+       "      <th>GHI</th>\n",
+       "      <th>Wind_speed</th>\n",
+       "      <th>Humidity</th>\n",
+       "      <th>Temperature</th>\n",
+       "      <th>PV_production</th>\n",
+       "      <th>Wind_production</th>\n",
+       "      <th>Electric_demand</th>\n",
+       "      <th>Date</th>\n",
+       "      <th>Clock_Time</th>\n",
+       "      <th>Season_Name</th>\n",
+       "      <th>Day_Name</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>2019-01-01 00:00:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2810</td>\n",
+       "      <td>22216</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:00:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2019-01-01 00:05:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2862</td>\n",
+       "      <td>22106</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:05:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>2019-01-01 00:10:00</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>56.194</td>\n",
+       "      <td>1.78</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2916</td>\n",
+       "      <td>22130</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:10:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                 Time  Season  DHI  DNI  GHI  Wind_speed  Humidity  \\\n",
+       "0 2019-01-01 00:00:00       1  0.0  0.0  0.0        2.88    56.036   \n",
+       "1 2019-01-01 00:05:00       1  0.0  0.0  0.0        2.88    56.036   \n",
+       "2 2019-01-01 00:10:00       1  0.0  0.0  0.0        2.88    56.194   \n",
+       "\n",
+       "   Temperature  PV_production  Wind_production  Electric_demand        Date  \\\n",
+       "0         1.82              0             2810            22216  2019-01-01   \n",
+       "1         1.82              0             2862            22106  2019-01-01   \n",
+       "2         1.78              0             2916            22130  2019-01-01   \n",
+       "\n",
+       "  Clock_Time Season_Name Day_Name  \n",
+       "0   00:00:00      Winter  Tuesday  \n",
+       "1   00:05:00      Winter  Tuesday  \n",
+       "2   00:10:00      Winter  Tuesday  "
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_data.head(3)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "22bec501",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#Renaming columns\n",
+    "new_names = {\n",
+    "    'Time': 'timestamp',\n",
+    "    'Date': 'date',\n",
+    "    'Clock_Time': 'clock_time',\n",
+    "    'Season_Name': 'season',\n",
+    "    'Day_Name': 'day_of_week',\n",
+    "    'DHI': 'dhi_w_per_m2',\n",
+    "    'DNI': 'dni_w_per_m2',\n",
+    "    'GHI': 'ghi_w_per_m2',\n",
+    "    'Wind_speed': 'wind_speed_ms',\n",
+    "    'Humidity': 'humidity_pct',\n",
+    "    'Temperature': 'temp_c',\n",
+    "    'PV_production': 'solar_energy_generation_mw',\n",
+    "    'Wind_production': 'wind_energy_generation_mw',\n",
+    "    'Electric_demand': 'electric_demand_mw'\n",
+    "}\n",
+    "\n",
+    "grid_data = grid_data.rename(columns=new_names)\n",
+    "\n",
+    "ordered_cols = [\n",
+    "    'timestamp', 'date', 'clock_time', 'season', 'day_of_week', \n",
+    "    'temp_c', 'humidity_pct', 'wind_speed_ms', 'ghi_w_per_m2', 'dni_w_per_m2', 'dhi_w_per_m2',\n",
+    "    'solar_energy_generation_mw', 'wind_energy_generation_mw', 'electric_demand_mw'\n",
+    "]\n",
+    "\n",
+    "grid_data = grid_data[ordered_cols]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "cf88ab64",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>timestamp</th>\n",
+       "      <th>date</th>\n",
+       "      <th>clock_time</th>\n",
+       "      <th>season</th>\n",
+       "      <th>day_of_week</th>\n",
+       "      <th>temp_c</th>\n",
+       "      <th>humidity_pct</th>\n",
+       "      <th>wind_speed_ms</th>\n",
+       "      <th>ghi_w_per_m2</th>\n",
+       "      <th>dni_w_per_m2</th>\n",
+       "      <th>dhi_w_per_m2</th>\n",
+       "      <th>solar_energy_generation_mw</th>\n",
+       "      <th>wind_energy_generation_mw</th>\n",
+       "      <th>electric_demand_mw</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>2019-01-01 00:00:00</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:00:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2810</td>\n",
+       "      <td>22216</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2019-01-01 00:05:00</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:05:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.82</td>\n",
+       "      <td>56.036</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2862</td>\n",
+       "      <td>22106</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>2019-01-01 00:10:00</td>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:10:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.78</td>\n",
+       "      <td>56.194</td>\n",
+       "      <td>2.88</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>2916</td>\n",
+       "      <td>22130</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "            timestamp        date clock_time  season day_of_week  temp_c  \\\n",
+       "0 2019-01-01 00:00:00  2019-01-01   00:00:00  Winter     Tuesday    1.82   \n",
+       "1 2019-01-01 00:05:00  2019-01-01   00:05:00  Winter     Tuesday    1.82   \n",
+       "2 2019-01-01 00:10:00  2019-01-01   00:10:00  Winter     Tuesday    1.78   \n",
+       "\n",
+       "   humidity_pct  wind_speed_ms  ghi_w_per_m2  dni_w_per_m2  dhi_w_per_m2  \\\n",
+       "0        56.036           2.88           0.0           0.0           0.0   \n",
+       "1        56.036           2.88           0.0           0.0           0.0   \n",
+       "2        56.194           2.88           0.0           0.0           0.0   \n",
+       "\n",
+       "   solar_energy_generation_mw  wind_energy_generation_mw  electric_demand_mw  \n",
+       "0                           0                       2810               22216  \n",
+       "1                           0                       2862               22106  \n",
+       "2                           0                       2916               22130  "
+      ]
+     },
+     "execution_count": 9,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_data.head(3)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "11184f7c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Missing values per column:\n",
+      "timestamp                     0\n",
+      "date                          0\n",
+      "clock_time                    0\n",
+      "season                        0\n",
+      "day_of_week                   0\n",
+      "temp_c                        0\n",
+      "humidity_pct                  0\n",
+      "wind_speed_ms                 0\n",
+      "ghi_w_per_m2                  0\n",
+      "dni_w_per_m2                  0\n",
+      "dhi_w_per_m2                  0\n",
+      "solar_energy_generation_mw    0\n",
+      "wind_energy_generation_mw     0\n",
+      "electric_demand_mw            0\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Data Validation\n",
+    "print(\"Missing values per column:\")\n",
+    "print(grid_data.isnull().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "78d2605f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Negative values found:\n",
+      " solar_energy_generation_mw    112829\n",
+      "wind_energy_generation_mw        216\n",
+      "electric_demand_mw                 0\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Check for negatives\n",
+    "negatives = (grid_data[['solar_energy_generation_mw', 'wind_energy_generation_mw', 'electric_demand_mw']] < 0).sum()\n",
+    "print(\"Negative values found:\\n\", negatives)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "b9550d46",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Hours where solar is negative:\n",
+      "clock_time\n",
+      "03:05:00    814\n",
+      "03:35:00    813\n",
+      "03:40:00    813\n",
+      "03:25:00    813\n",
+      "03:30:00    813\n",
+      "           ... \n",
+      "16:35:00     11\n",
+      "07:15:00      5\n",
+      "16:30:00      4\n",
+      "16:25:00      2\n",
+      "16:20:00      1\n",
+      "Name: count, Length: 180, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Check when these negatives happen\n",
+    "neg_solar_hours = grid_data[grid_data['solar_energy_generation_mw'] < 0]['clock_time'].value_counts()\n",
+    "print(\"Hours where solar is negative:\")\n",
+    "print(neg_solar_hours)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "bf07d5ec",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Summary of negative solar values:\n",
+      "count    112829.000000\n",
+      "mean        -34.561770\n",
+      "std          11.034527\n",
+      "min        -145.000000\n",
+      "25%         -41.000000\n",
+      "50%         -38.000000\n",
+      "75%         -31.000000\n",
+      "max          -1.000000\n",
+      "Name: solar_energy_generation_mw, dtype: float64\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"\\nSummary of negative solar values:\")\n",
+    "print(grid_data[grid_data['solar_energy_generation_mw'] < 0]['solar_energy_generation_mw'].describe())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "c3c13dc8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Fixed 106888 night-time rows to zero.\n",
+      "Fixed 5941 day-time rows using modulus.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Dealing with negatives\n",
+    "grid_data['sun_is_up'] = grid_data['ghi_w_per_m2'] > 5\n",
+    "\n",
+    "night_mask = (grid_data['sun_is_up'] == False) & (grid_data['solar_energy_generation_mw'] < 0)\n",
+    "day_mask = (grid_data['sun_is_up'] == True) & (grid_data['solar_energy_generation_mw'] < 0)\n",
+    "\n",
+    "grid_data.loc[night_mask, 'solar_energy_generation_mw'] = 0\n",
+    "grid_data.loc[day_mask, 'solar_energy_generation_mw'] = grid_data.loc[day_mask, 'solar_energy_generation_mw'].abs()\n",
+    "\n",
+    "grid_data['solar_energy_generation_mw'] = grid_data['solar_energy_generation_mw'].clip(lower=0)\n",
+    "\n",
+    "print(f\"Fixed {night_mask.sum()} night-time rows to zero.\")\n",
+    "print(f\"Fixed {day_mask.sum()} day-time rows using modulus.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "63d924bd",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Fixed 110 low-wind noise rows.\n",
+      "Fixed 106 wind sign-error rows.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Dealing with wind negatives\n",
+    "grid_data['wind_is_blowing'] = grid_data['wind_speed_ms'] > 2.5\n",
+    "\n",
+    "wind_noise_mask = (grid_data['wind_is_blowing'] == False) & (grid_data['wind_energy_generation_mw'] < 0)\n",
+    "wind_sign_error_mask = (grid_data['wind_is_blowing'] == True) & (grid_data['wind_energy_generation_mw'] < 0)\n",
+    "\n",
+    "grid_data.loc[wind_noise_mask, 'wind_energy_generation_mw'] = 0\n",
+    "grid_data.loc[wind_sign_error_mask, 'wind_energy_generation_mw'] = grid_data.loc[wind_sign_error_mask, 'wind_energy_generation_mw'].abs()\n",
+    "\n",
+    "grid_data['wind_energy_generation_mw'] = grid_data['wind_energy_generation_mw'].clip(lower=0)\n",
+    "\n",
+    "print(f\"Fixed {wind_noise_mask.sum()} low-wind noise rows.\")\n",
+    "print(f\"Fixed {wind_sign_error_mask.sum()} wind sign-error rows.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "b92c7a42",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Strange temperature rows: 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Check for temperature outliers \n",
+    "temp_outliers = grid_data[(grid_data['temp_c'] < -10) | (grid_data['temp_c'] > 55)]\n",
+    "print(f\"Strange temperature rows: {len(temp_outliers)}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "58f4b8f9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Force solar to zero at night (when GHI is 0)\n",
+    "grid_data.loc[grid_data['ghi_w_per_m2'] <= 0, 'solar_energy_generation_mw'] = 0"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "3e2c8cf3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Days with missing 5-minute intervals:\n",
+      " Series([], dtype: int64)\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Check if every day has 288 rows (12 rows/hr * 24 hrs)\n",
+    "counts = grid_data.groupby('date').size()\n",
+    "incomplete_days = counts[counts != 288]\n",
+    "print(\"Days with missing 5-minute intervals:\\n\", incomplete_days)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "3ba8383a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "13191\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(grid_data[grid_data['sun_is_up'] == True]['solar_energy_generation_mw'].max())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "b543ef80",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Rows with active solar production: 160626\n",
+      "Percentage of total data: 50.89%\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 'Real' solar data left\n",
+    "active_solar_count = (grid_data['solar_energy_generation_mw'] > 0).sum()\n",
+    "total_rows = len(grid_data)\n",
+    "percentage_active = (active_solar_count / total_rows) * 100\n",
+    "\n",
+    "print(f\"Rows with active solar production: {active_solar_count}\")\n",
+    "print(f\"Percentage of total data: {percentage_active:.2f}%\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "72c3c3f4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Resampling to 15 minutes\n",
+    "\n",
+    "if grid_data.index.name != 'timestamp':\n",
+    "    grid_data = grid_data.set_index('timestamp')\n",
+    "\n",
+    "# Create the complete 15 minutes dataset\n",
+    "grid_15min = grid_data.resample('15min').agg({\n",
+    "    'date': 'first',\n",
+    "    'clock_time': 'first',\n",
+    "    'season': 'first',      \n",
+    "    'day_of_week': 'first',\n",
+    "    'temp_c': 'mean',\n",
+    "    'humidity_pct': 'mean',\n",
+    "    'wind_speed_ms': 'mean',\n",
+    "    'ghi_w_per_m2': 'mean',\n",
+    "    'dni_w_per_m2': 'mean',\n",
+    "    'dhi_w_per_m2': 'mean',\n",
+    "    'solar_energy_generation_mw': 'mean',\n",
+    "    'wind_energy_generation_mw': 'mean',\n",
+    "    'electric_demand_mw': ['mean', 'max', 'std'] # Keep the 'spikiness' metrics\n",
+    "}).copy()\n",
+    "\n",
+    "grid_15min.columns = [\n",
+    "    'date', 'clock_time', 'season', 'day_of_week', 'temp_c', 'humidity_pct', 'wind_speed_ms', \n",
+    "    'ghi_wm2', 'dni_wm2', 'dhi_wm2', 'solar_gen_mw', 'wind_gen_mw', \n",
+    "    'demand_avg_mw', 'demand_max_mw', 'demand_std_mw'\n",
+    "]\n",
+    "\n",
+    "# Calculate Net Load\n",
+    "grid_15min['net_load_mw'] = grid_15min['demand_avg_mw'] - grid_15min['solar_gen_mw'] - grid_15min['wind_gen_mw']"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "4a15d462",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>date</th>\n",
+       "      <th>clock_time</th>\n",
+       "      <th>season</th>\n",
+       "      <th>day_of_week</th>\n",
+       "      <th>temp_c</th>\n",
+       "      <th>humidity_pct</th>\n",
+       "      <th>wind_speed_ms</th>\n",
+       "      <th>ghi_wm2</th>\n",
+       "      <th>dni_wm2</th>\n",
+       "      <th>dhi_wm2</th>\n",
+       "      <th>solar_gen_mw</th>\n",
+       "      <th>wind_gen_mw</th>\n",
+       "      <th>demand_avg_mw</th>\n",
+       "      <th>demand_max_mw</th>\n",
+       "      <th>demand_std_mw</th>\n",
+       "      <th>net_load_mw</th>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>timestamp</th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:00:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:00:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.806667</td>\n",
+       "      <td>56.088667</td>\n",
+       "      <td>2.880000</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2862.666667</td>\n",
+       "      <td>22150.666667</td>\n",
+       "      <td>22216</td>\n",
+       "      <td>57.838857</td>\n",
+       "      <td>19288.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:15:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:15:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.713333</td>\n",
+       "      <td>56.454000</td>\n",
+       "      <td>2.846667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2898.666667</td>\n",
+       "      <td>21956.666667</td>\n",
+       "      <td>22040</td>\n",
+       "      <td>86.673718</td>\n",
+       "      <td>19058.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:30:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:30:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.653333</td>\n",
+       "      <td>55.471333</td>\n",
+       "      <td>2.820000</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2805.000000</td>\n",
+       "      <td>21729.666667</td>\n",
+       "      <td>21792</td>\n",
+       "      <td>63.010581</td>\n",
+       "      <td>18924.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:45:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:45:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.560000</td>\n",
+       "      <td>55.223333</td>\n",
+       "      <td>2.806667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2682.000000</td>\n",
+       "      <td>21568.666667</td>\n",
+       "      <td>21624</td>\n",
+       "      <td>56.536124</td>\n",
+       "      <td>18886.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 01:00:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>01:00:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.486667</td>\n",
+       "      <td>55.520000</td>\n",
+       "      <td>2.793333</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2521.666667</td>\n",
+       "      <td>21369.000000</td>\n",
+       "      <td>21435</td>\n",
+       "      <td>66.000000</td>\n",
+       "      <td>18847.333333</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 01:15:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>01:15:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.433333</td>\n",
+       "      <td>55.740667</td>\n",
+       "      <td>2.773333</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2496.000000</td>\n",
+       "      <td>21184.666667</td>\n",
+       "      <td>21247</td>\n",
+       "      <td>62.002688</td>\n",
+       "      <td>18688.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 01:30:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>01:30:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.386667</td>\n",
+       "      <td>54.823333</td>\n",
+       "      <td>2.766667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2511.000000</td>\n",
+       "      <td>21009.000000</td>\n",
+       "      <td>21063</td>\n",
+       "      <td>54.000000</td>\n",
+       "      <td>18498.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 01:45:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>01:45:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.313333</td>\n",
+       "      <td>54.552000</td>\n",
+       "      <td>2.746667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2469.333333</td>\n",
+       "      <td>20836.000000</td>\n",
+       "      <td>20897</td>\n",
+       "      <td>60.506198</td>\n",
+       "      <td>18366.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 02:00:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>02:00:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.273333</td>\n",
+       "      <td>54.702667</td>\n",
+       "      <td>2.713333</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2370.000000</td>\n",
+       "      <td>20675.333333</td>\n",
+       "      <td>20724</td>\n",
+       "      <td>49.003401</td>\n",
+       "      <td>18305.333333</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 02:15:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>02:15:00</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.213333</td>\n",
+       "      <td>54.944667</td>\n",
+       "      <td>2.680000</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>2382.000000</td>\n",
+       "      <td>20543.666667</td>\n",
+       "      <td>20594</td>\n",
+       "      <td>48.169838</td>\n",
+       "      <td>18161.666667</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                           date clock_time  season day_of_week    temp_c  \\\n",
+       "timestamp                                                                  \n",
+       "2019-01-01 00:00:00  2019-01-01   00:00:00  Winter     Tuesday  1.806667   \n",
+       "2019-01-01 00:15:00  2019-01-01   00:15:00  Winter     Tuesday  1.713333   \n",
+       "2019-01-01 00:30:00  2019-01-01   00:30:00  Winter     Tuesday  1.653333   \n",
+       "2019-01-01 00:45:00  2019-01-01   00:45:00  Winter     Tuesday  1.560000   \n",
+       "2019-01-01 01:00:00  2019-01-01   01:00:00  Winter     Tuesday  1.486667   \n",
+       "2019-01-01 01:15:00  2019-01-01   01:15:00  Winter     Tuesday  1.433333   \n",
+       "2019-01-01 01:30:00  2019-01-01   01:30:00  Winter     Tuesday  1.386667   \n",
+       "2019-01-01 01:45:00  2019-01-01   01:45:00  Winter     Tuesday  1.313333   \n",
+       "2019-01-01 02:00:00  2019-01-01   02:00:00  Winter     Tuesday  1.273333   \n",
+       "2019-01-01 02:15:00  2019-01-01   02:15:00  Winter     Tuesday  1.213333   \n",
+       "\n",
+       "                     humidity_pct  wind_speed_ms  ghi_wm2  dni_wm2  dhi_wm2  \\\n",
+       "timestamp                                                                     \n",
+       "2019-01-01 00:00:00     56.088667       2.880000      0.0      0.0      0.0   \n",
+       "2019-01-01 00:15:00     56.454000       2.846667      0.0      0.0      0.0   \n",
+       "2019-01-01 00:30:00     55.471333       2.820000      0.0      0.0      0.0   \n",
+       "2019-01-01 00:45:00     55.223333       2.806667      0.0      0.0      0.0   \n",
+       "2019-01-01 01:00:00     55.520000       2.793333      0.0      0.0      0.0   \n",
+       "2019-01-01 01:15:00     55.740667       2.773333      0.0      0.0      0.0   \n",
+       "2019-01-01 01:30:00     54.823333       2.766667      0.0      0.0      0.0   \n",
+       "2019-01-01 01:45:00     54.552000       2.746667      0.0      0.0      0.0   \n",
+       "2019-01-01 02:00:00     54.702667       2.713333      0.0      0.0      0.0   \n",
+       "2019-01-01 02:15:00     54.944667       2.680000      0.0      0.0      0.0   \n",
+       "\n",
+       "                     solar_gen_mw  wind_gen_mw  demand_avg_mw  demand_max_mw  \\\n",
+       "timestamp                                                                      \n",
+       "2019-01-01 00:00:00           0.0  2862.666667   22150.666667          22216   \n",
+       "2019-01-01 00:15:00           0.0  2898.666667   21956.666667          22040   \n",
+       "2019-01-01 00:30:00           0.0  2805.000000   21729.666667          21792   \n",
+       "2019-01-01 00:45:00           0.0  2682.000000   21568.666667          21624   \n",
+       "2019-01-01 01:00:00           0.0  2521.666667   21369.000000          21435   \n",
+       "2019-01-01 01:15:00           0.0  2496.000000   21184.666667          21247   \n",
+       "2019-01-01 01:30:00           0.0  2511.000000   21009.000000          21063   \n",
+       "2019-01-01 01:45:00           0.0  2469.333333   20836.000000          20897   \n",
+       "2019-01-01 02:00:00           0.0  2370.000000   20675.333333          20724   \n",
+       "2019-01-01 02:15:00           0.0  2382.000000   20543.666667          20594   \n",
+       "\n",
+       "                     demand_std_mw   net_load_mw  \n",
+       "timestamp                                         \n",
+       "2019-01-01 00:00:00      57.838857  19288.000000  \n",
+       "2019-01-01 00:15:00      86.673718  19058.000000  \n",
+       "2019-01-01 00:30:00      63.010581  18924.666667  \n",
+       "2019-01-01 00:45:00      56.536124  18886.666667  \n",
+       "2019-01-01 01:00:00      66.000000  18847.333333  \n",
+       "2019-01-01 01:15:00      62.002688  18688.666667  \n",
+       "2019-01-01 01:30:00      54.000000  18498.000000  \n",
+       "2019-01-01 01:45:00      60.506198  18366.666667  \n",
+       "2019-01-01 02:00:00      49.003401  18305.333333  \n",
+       "2019-01-01 02:15:00      48.169838  18161.666667  "
+      ]
+     },
+     "execution_count": 22,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.head(10)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "c3487c83",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2019-01-01 00:00:00 2021-12-31 23:45:00\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(grid_15min.index.min(), grid_15min.index.max())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "52e1ca2f",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "105216"
+      ]
+     },
+     "execution_count": 24,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "len(grid_15min)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "f5de1c19",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Number of empty hours in grid data: 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Check for any hour that didn't have 5-minute data\n",
+    "missing_hours = grid_15min['demand_avg_mw'].isna().sum()\n",
+    "print(f\"Number of empty hours in grid data: {missing_hours}\")\n",
+    "\n",
+    "if missing_hours > 0:\n",
+    "    grid_15min = grid_15min.interpolate(method='linear')\n",
+    "    print(\"Gaps filled using linear interpolation.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "76a8abe0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "steps_per_hour = 4"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "id": "386709ad",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Hp\\AppData\\Local\\Temp\\ipykernel_14208\\3291587796.py:23: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.\n",
+      "  grid_15min = grid_15min.fillna(method='bfill')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Domain Specific Feature Engineering\n",
+    "import numpy as np\n",
+    "\n",
+    "# 1. Cyclical Time Encoding \n",
+    "# This tells the model that Hour 23 is next to Hour 0\n",
+    "grid_15min['hour_sin'] = np.sin(2 * np.pi * grid_15min.index.hour / 24)\n",
+    "grid_15min['hour_cos'] = np.cos(2 * np.pi * grid_15min.index.hour / 24)\n",
+    "\n",
+    "# 2. Momentum (Rolling Changes)\n",
+    "# Is demand ramping up? Positive = Increasing Stress\n",
+    "grid_15min['demand_ramp'] = grid_15min['demand_avg_mw'].diff()\n",
+    "\n",
+    "# 3. Lag Features (The 'What happened before' context)\n",
+    "# Models love knowing the state of the grid 1 hour and 24 hours ago\n",
+    "grid_15min['demand_lag_1h'] = grid_15min['demand_avg_mw'].shift(1*steps_per_hour)\n",
+    "grid_15min['net_load_lag_24h'] = grid_15min['net_load_mw'].shift(24*steps_per_hour)\n",
+    "\n",
+    "# 4. Rolling Averages (Smoothing the noise)\n",
+    "# 3-hour moving average for temperature (to see if buildings are getting heat-soaked)\n",
+    "grid_15min['temp_rolling_3h'] = grid_15min['temp_c'].rolling(window=3*steps_per_hour).mean()\n",
+    "\n",
+    "# Since 'diff', 'shift', and 'rolling' create a few NaNs at the very top of the data...\n",
+    "grid_15min = grid_15min.fillna(method='bfill')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "7757b022",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 0 = Weekend, 1 = Workday\n",
+    "grid_15min['is_workday'] = grid_15min['day_of_week'].isin(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']).astype(int)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 29,
+   "id": "21f02c95",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Ratio of actual GHI to a 'perfect' sunny day (approximate max GHI is 1000)\n",
+    "grid_15min['sky_clearness'] = grid_15min['ghi_wm2'] / 1000"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "id": "1a063155",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Volatility of demand over the last 6 hours\n",
+    "grid_15min['demand_volatility_6h'] = grid_15min['demand_avg_mw'].rolling(window=6*steps_per_hour).std()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "id": "6d30212f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 1. Solar Penetration \n",
+    "grid_15min['solar_penetration'] = grid_15min['solar_gen_mw'] / (grid_15min['demand_avg_mw'] + 1e-5)\n",
+    "\n",
+    "# 2. Wind Penetration\n",
+    "grid_15min['wind_penetration'] = grid_15min['wind_gen_mw'] / (grid_15min['demand_avg_mw'] + 1e-5)\n",
+    "\n",
+    "# 3. Total Renewable Penetration (Combined)\n",
+    "# This is the Safety Buffer the grid has at any moment\n",
+    "grid_15min['total_renewable_penetration'] = (grid_15min['solar_gen_mw'] + grid_15min['wind_gen_mw']) / (grid_15min['demand_avg_mw'] + 1e-5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "id": "fdb92ee9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Official NOAA (National Oceanic and Atmospheric Administration) Heat Index Equation.\n",
+    "def calculate_advanced_heat_index(temp_c, humidity):\n",
+    "    T = (temp_c * 9/5) + 32\n",
+    "    R = humidity\n",
+    "    \n",
+    "    # NOAA Regression Constants\n",
+    "    c1, c2, c3 = -42.379, 2.04901523, 10.14333127\n",
+    "    c4, c5, c6 = -0.22475541, -0.00683783, -0.05481717\n",
+    "    c7, c8, c9 = 0.00122874, 0.00085282, -0.00000199\n",
+    "    \n",
+    "    # 3. The Full Power Series\n",
+    "    hi_f = (c1 + (c2 * T) + (c3 * R) + (c4 * T * R) + (c5 * T**2) + \n",
+    "            (c6 * R**2) + (c7 * T**2 * R) + (c8 * T * R**2) + (c9 * T**2 * R**2))\n",
+    "    \n",
+    "    return (hi_f - 32) * 5/9\n",
+    "\n",
+    "grid_15min['heat_index_c'] = calculate_advanced_heat_index(grid_15min['temp_c'], grid_15min['humidity_pct'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 33,
+   "id": "514e768e",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Index(['date', 'clock_time', 'season', 'day_of_week', 'temp_c', 'humidity_pct',\n",
+       "       'wind_speed_ms', 'ghi_wm2', 'dni_wm2', 'dhi_wm2', 'solar_gen_mw',\n",
+       "       'wind_gen_mw', 'demand_avg_mw', 'demand_max_mw', 'demand_std_mw',\n",
+       "       'net_load_mw', 'hour_sin', 'hour_cos', 'demand_ramp', 'demand_lag_1h',\n",
+       "       'net_load_lag_24h', 'temp_rolling_3h', 'is_workday', 'sky_clearness',\n",
+       "       'demand_volatility_6h', 'solar_penetration', 'wind_penetration',\n",
+       "       'total_renewable_penetration', 'heat_index_c'],\n",
+       "      dtype='object')"
+      ]
+     },
+     "execution_count": 33,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.columns"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "id": "decb5c95",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Hp\\AppData\\Local\\Temp\\ipykernel_14208\\4214826831.py:17: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.\n",
+      "  grid_15min = grid_15min.fillna(method='bfill')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Demand & Net Load Lags \n",
+    "grid_15min['demand_lag_24h'] = grid_15min['demand_avg_mw'].shift(24*steps_per_hour)\n",
+    "grid_15min['demand_lag_168h'] = grid_15min['demand_avg_mw'].shift(168*steps_per_hour) # 1 Week\n",
+    "grid_15min['net_load_lag_1h'] = grid_15min['net_load_mw'].shift(1*steps_per_hour)\n",
+    "grid_15min['demand_lag_15min'] = grid_15min['demand_avg_mw'].shift(1)\n",
+    "grid_15min['net_load_lag_15min'] = grid_15min['net_load_mw'].shift(1)\n",
+    "\n",
+    "# Temperature Lags - For Heat Waves\n",
+    "grid_15min['temp_lag_24h'] = grid_15min['temp_c'].shift(24*steps_per_hour)\n",
+    "grid_15min['temp_lag_48h'] = grid_15min['temp_c'].shift(48*steps_per_hour)\n",
+    "\n",
+    "# Renewable Lags\n",
+    "grid_15min['solar_gen_lag_24h'] = grid_15min['solar_gen_mw'].shift(24*steps_per_hour)\n",
+    "grid_15min['wind_gen_lag_24h'] = grid_15min['wind_gen_mw'].shift(24*steps_per_hour)\n",
+    "\n",
+    "# Because a 168h shift creates 168 NaN rows at the very start...\n",
+    "grid_15min = grid_15min.fillna(method='bfill')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "id": "757d6198",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Hp\\AppData\\Local\\Temp\\ipykernel_14208\\992892465.py:33: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.\n",
+      "  grid_15min = grid_15min.fillna(method='bfill')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Rolling Features \n",
+    "grid_15min['demand_rolling_mean_7d'] = grid_15min['demand_avg_mw'].rolling(window=168*steps_per_hour).mean()\n",
+    "grid_15min['demand_rolling_std_7d']  = grid_15min['demand_avg_mw'].rolling(window=168*steps_per_hour).std()\n",
+    "grid_15min['demand_rolling_max_24h'] = grid_15min['demand_avg_mw'].rolling(window=24*steps_per_hour).max()\n",
+    "\n",
+    "grid_15min['temp_rolling_mean_7d']   = grid_15min['temp_c'].rolling(window=168*steps_per_hour).mean()\n",
+    "grid_15min['temp_rolling_max_3d']    = grid_15min['temp_c'].rolling(window=72*steps_per_hour).max()\n",
+    "\n",
+    "grid_15min['solar_rolling_mean_7d']  = grid_15min['solar_gen_mw'].rolling(window=168*steps_per_hour).mean()\n",
+    "grid_15min['wind_rolling_std_24h']   = grid_15min['wind_gen_mw'].rolling(window=24*steps_per_hour).std()\n",
+    "\n",
+    "# 2. Degree Days (Physics of HVAC load)\n",
+    "# 18.3°C is the standard Balance Point for buildings\n",
+    "grid_15min['cooling_degree_hours'] = (grid_15min['temp_c'] - 18.3).clip(lower=0)\n",
+    "grid_15min['heating_degree_hours'] = (18.3 - grid_15min['temp_c']).clip(lower=0)\n",
+    "\n",
+    "# 3. Accumulated Heat (The Heatwave Effect)\n",
+    "# This explains why the grid fails on the 3rd day of a heatwave even if temp is the same\n",
+    "grid_15min['cooling_dh_cumsum_7d'] = grid_15min['cooling_degree_hours'].rolling(window=168*steps_per_hour).sum()\n",
+    "\n",
+    "# 4. Percentile Ranks \n",
+    "# pct=True gives a 0-1 scale. \n",
+    "grid_15min['demand_percentile_rank'] = grid_15min['demand_avg_mw'].rank(pct=True)\n",
+    "grid_15min['temp_percentile_rank']   = grid_15min['temp_c'].rank(pct=True)\n",
+    "\n",
+    "# 5. Extreme Indicators \n",
+    "demand_95th = grid_15min['demand_avg_mw'].quantile(0.95)\n",
+    "temp_90th   = grid_15min['temp_c'].quantile(0.90)\n",
+    "\n",
+    "grid_15min['is_extreme_demand'] = (grid_15min['demand_avg_mw'] > demand_95th).astype(int)\n",
+    "grid_15min['is_extreme_temp']   = (grid_15min['temp_c'] > temp_90th).astype(int)\n",
+    "\n",
+    "grid_15min = grid_15min.fillna(method='bfill')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 36,
+   "id": "0e15da9b",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(105216, 52)"
+      ]
+     },
+     "execution_count": 36,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "id": "e7a5e568",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Low Renewable + High Demand - Dark Doldrums Indicator\n",
+    "demand_median = grid_15min['demand_avg_mw'].median()\n",
+    "grid_15min['low_ren_high_dem'] = ((grid_15min['total_renewable_penetration'] < 0.2) & \n",
+    "                                   (grid_15min['demand_avg_mw'] > demand_median)).astype(int)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "id": "3412f838",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Index(['date', 'clock_time', 'season', 'day_of_week', 'temp_c', 'humidity_pct',\n",
+       "       'wind_speed_ms', 'ghi_wm2', 'dni_wm2', 'dhi_wm2', 'solar_gen_mw',\n",
+       "       'wind_gen_mw', 'demand_avg_mw', 'demand_max_mw', 'demand_std_mw',\n",
+       "       'net_load_mw', 'hour_sin', 'hour_cos', 'demand_ramp', 'demand_lag_1h',\n",
+       "       'net_load_lag_24h', 'temp_rolling_3h', 'is_workday', 'sky_clearness',\n",
+       "       'demand_volatility_6h', 'solar_penetration', 'wind_penetration',\n",
+       "       'total_renewable_penetration', 'heat_index_c', 'demand_lag_24h',\n",
+       "       'demand_lag_168h', 'net_load_lag_1h', 'demand_lag_15min',\n",
+       "       'net_load_lag_15min', 'temp_lag_24h', 'temp_lag_48h',\n",
+       "       'solar_gen_lag_24h', 'wind_gen_lag_24h', 'demand_rolling_mean_7d',\n",
+       "       'demand_rolling_std_7d', 'demand_rolling_max_24h',\n",
+       "       'temp_rolling_mean_7d', 'temp_rolling_max_3d', 'solar_rolling_mean_7d',\n",
+       "       'wind_rolling_std_24h', 'cooling_degree_hours', 'heating_degree_hours',\n",
+       "       'cooling_dh_cumsum_7d', 'demand_percentile_rank',\n",
+       "       'temp_percentile_rank', 'is_extreme_demand', 'is_extreme_temp',\n",
+       "       'low_ren_high_dem'],\n",
+       "      dtype='object')"
+      ]
+     },
+     "execution_count": 38,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.columns"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 39,
+   "id": "ee00b7d1",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Hp\\AppData\\Local\\Temp\\ipykernel_14208\\684462905.py:24: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.\n",
+      "  grid_15min = grid_15min.fillna(method='bfill')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Momentum / Ramps\n",
+    "grid_15min['net_load_ramp'] = grid_15min['net_load_mw'].diff()\n",
+    "grid_15min['solar_ramp'] = grid_15min['solar_gen_mw'].diff()\n",
+    "grid_15min['wind_ramp'] = grid_15min['wind_gen_mw'] - grid_15min['wind_gen_mw'].shift(1*steps_per_hour)\n",
+    "grid_15min['renewable_ramp'] = (grid_15min['solar_gen_mw'] + grid_15min['wind_gen_mw']) -(grid_15min['solar_gen_mw'].shift(1) + grid_15min['wind_gen_mw'].shift(1*steps_per_hour))\n",
+    "\n",
+    "# 2. Advanced Cyclical Time (Month and Day of Year)\n",
+    "grid_15min['month'] = grid_15min.index.month\n",
+    "grid_15min['month_sin'] = np.sin(2 * np.pi * grid_15min['month']/12)\n",
+    "grid_15min['month_cos'] = np.cos(2 * np.pi * grid_15min['month']/12)\n",
+    "\n",
+    "grid_15min['doy'] = grid_15min.index.dayofyear\n",
+    "grid_15min['doy_sin'] = np.sin(2 * np.pi * grid_15min['doy']/365)\n",
+    "grid_15min['doy_cos'] = np.cos(2 * np.pi * grid_15min['doy']/365)\n",
+    "\n",
+    "# 3. Stress Accumulation - for rolling count of Heat Wave days\n",
+    "is_hot = (grid_15min['temp_c'] > 32).astype(int)\n",
+    "grid_15min['heatwave_index'] = is_hot.rolling(window=72*steps_per_hour).sum() # Sum of hot hours in last 3 days\n",
+    "\n",
+    "# 4. Weekends\n",
+    "grid_15min['is_weekend'] = (grid_15min.index.dayofweek >= 5).astype(int)\n",
+    "grid_15min['is_peak_hour'] = grid_15min.index.hour.isin([17, 18, 19, 20]).astype(int)\n",
+    "\n",
+    "grid_15min = grid_15min.fillna(method='bfill')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "id": "e357b261",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import holidays\n",
+    "\n",
+    "regional_holidays = holidays.US(years=[2019, 2020, 2021])\n",
+    "grid_15min['is_holiday'] = grid_15min.index.map(lambda x: 1 if x in regional_holidays else 0)\n",
+    "grid_15min['holiday_name'] = grid_15min.index.map(lambda x: regional_holidays.get(x))\n",
+    "grid_15min['is_pre_holiday'] = grid_15min['is_holiday'].shift(-24*steps_per_hour).fillna(0)\n",
+    "grid_15min['is_post_holiday'] = grid_15min['is_holiday'].shift(24*steps_per_hour).fillna(0)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "id": "91706725",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(105216, 70)"
+      ]
+     },
+     "execution_count": 41,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 42,
+   "id": "2d9e30e1",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Index(['date', 'clock_time', 'season', 'day_of_week', 'temp_c', 'humidity_pct',\n",
+       "       'wind_speed_ms', 'ghi_wm2', 'dni_wm2', 'dhi_wm2', 'solar_gen_mw',\n",
+       "       'wind_gen_mw', 'demand_avg_mw', 'demand_max_mw', 'demand_std_mw',\n",
+       "       'net_load_mw', 'hour_sin', 'hour_cos', 'demand_ramp', 'demand_lag_1h',\n",
+       "       'net_load_lag_24h', 'temp_rolling_3h', 'is_workday', 'sky_clearness',\n",
+       "       'demand_volatility_6h', 'solar_penetration', 'wind_penetration',\n",
+       "       'total_renewable_penetration', 'heat_index_c', 'demand_lag_24h',\n",
+       "       'demand_lag_168h', 'net_load_lag_1h', 'demand_lag_15min',\n",
+       "       'net_load_lag_15min', 'temp_lag_24h', 'temp_lag_48h',\n",
+       "       'solar_gen_lag_24h', 'wind_gen_lag_24h', 'demand_rolling_mean_7d',\n",
+       "       'demand_rolling_std_7d', 'demand_rolling_max_24h',\n",
+       "       'temp_rolling_mean_7d', 'temp_rolling_max_3d', 'solar_rolling_mean_7d',\n",
+       "       'wind_rolling_std_24h', 'cooling_degree_hours', 'heating_degree_hours',\n",
+       "       'cooling_dh_cumsum_7d', 'demand_percentile_rank',\n",
+       "       'temp_percentile_rank', 'is_extreme_demand', 'is_extreme_temp',\n",
+       "       'low_ren_high_dem', 'net_load_ramp', 'solar_ramp', 'wind_ramp',\n",
+       "       'renewable_ramp', 'month', 'month_sin', 'month_cos', 'doy', 'doy_sin',\n",
+       "       'doy_cos', 'heatwave_index', 'is_weekend', 'is_peak_hour', 'is_holiday',\n",
+       "       'holiday_name', 'is_pre_holiday', 'is_post_holiday'],\n",
+       "      dtype='object')"
+      ]
+     },
+     "execution_count": 42,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.columns"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 43,
+   "id": "558137b1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "target = 'net_load_mw'\n",
+    "metadata = ['date', 'clock_time', 'holiday_name']\n",
+    "features = [col for col in grid_15min.columns if col not in metadata + [target]]\n",
+    "final_column_order = metadata + features + [target]\n",
+    "grid_15min = grid_15min[final_column_order]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 44,
+   "id": "63f72890",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>date</th>\n",
+       "      <th>clock_time</th>\n",
+       "      <th>holiday_name</th>\n",
+       "      <th>season</th>\n",
+       "      <th>day_of_week</th>\n",
+       "      <th>temp_c</th>\n",
+       "      <th>humidity_pct</th>\n",
+       "      <th>wind_speed_ms</th>\n",
+       "      <th>ghi_wm2</th>\n",
+       "      <th>dni_wm2</th>\n",
+       "      <th>...</th>\n",
+       "      <th>doy</th>\n",
+       "      <th>doy_sin</th>\n",
+       "      <th>doy_cos</th>\n",
+       "      <th>heatwave_index</th>\n",
+       "      <th>is_weekend</th>\n",
+       "      <th>is_peak_hour</th>\n",
+       "      <th>is_holiday</th>\n",
+       "      <th>is_pre_holiday</th>\n",
+       "      <th>is_post_holiday</th>\n",
+       "      <th>net_load_mw</th>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>timestamp</th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "      <th></th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:00:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:00:00</td>\n",
+       "      <td>New Year's Day</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.806667</td>\n",
+       "      <td>56.088667</td>\n",
+       "      <td>2.880000</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>...</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.017213</td>\n",
+       "      <td>0.999852</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>19288.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:15:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:15:00</td>\n",
+       "      <td>New Year's Day</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.713333</td>\n",
+       "      <td>56.454000</td>\n",
+       "      <td>2.846667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>...</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.017213</td>\n",
+       "      <td>0.999852</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>19058.000000</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:30:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:30:00</td>\n",
+       "      <td>New Year's Day</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.653333</td>\n",
+       "      <td>55.471333</td>\n",
+       "      <td>2.820000</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>...</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.017213</td>\n",
+       "      <td>0.999852</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>18924.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 00:45:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>00:45:00</td>\n",
+       "      <td>New Year's Day</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.560000</td>\n",
+       "      <td>55.223333</td>\n",
+       "      <td>2.806667</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>...</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.017213</td>\n",
+       "      <td>0.999852</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>18886.666667</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2019-01-01 01:00:00</th>\n",
+       "      <td>2019-01-01</td>\n",
+       "      <td>01:00:00</td>\n",
+       "      <td>New Year's Day</td>\n",
+       "      <td>Winter</td>\n",
+       "      <td>Tuesday</td>\n",
+       "      <td>1.486667</td>\n",
+       "      <td>55.520000</td>\n",
+       "      <td>2.793333</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>...</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.017213</td>\n",
+       "      <td>0.999852</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>1</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>18847.333333</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "<p>5 rows × 70 columns</p>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                           date clock_time    holiday_name  season  \\\n",
+       "timestamp                                                            \n",
+       "2019-01-01 00:00:00  2019-01-01   00:00:00  New Year's Day  Winter   \n",
+       "2019-01-01 00:15:00  2019-01-01   00:15:00  New Year's Day  Winter   \n",
+       "2019-01-01 00:30:00  2019-01-01   00:30:00  New Year's Day  Winter   \n",
+       "2019-01-01 00:45:00  2019-01-01   00:45:00  New Year's Day  Winter   \n",
+       "2019-01-01 01:00:00  2019-01-01   01:00:00  New Year's Day  Winter   \n",
+       "\n",
+       "                    day_of_week    temp_c  humidity_pct  wind_speed_ms  \\\n",
+       "timestamp                                                                \n",
+       "2019-01-01 00:00:00     Tuesday  1.806667     56.088667       2.880000   \n",
+       "2019-01-01 00:15:00     Tuesday  1.713333     56.454000       2.846667   \n",
+       "2019-01-01 00:30:00     Tuesday  1.653333     55.471333       2.820000   \n",
+       "2019-01-01 00:45:00     Tuesday  1.560000     55.223333       2.806667   \n",
+       "2019-01-01 01:00:00     Tuesday  1.486667     55.520000       2.793333   \n",
+       "\n",
+       "                     ghi_wm2  dni_wm2  ...  doy   doy_sin   doy_cos  \\\n",
+       "timestamp                              ...                            \n",
+       "2019-01-01 00:00:00      0.0      0.0  ...    1  0.017213  0.999852   \n",
+       "2019-01-01 00:15:00      0.0      0.0  ...    1  0.017213  0.999852   \n",
+       "2019-01-01 00:30:00      0.0      0.0  ...    1  0.017213  0.999852   \n",
+       "2019-01-01 00:45:00      0.0      0.0  ...    1  0.017213  0.999852   \n",
+       "2019-01-01 01:00:00      0.0      0.0  ...    1  0.017213  0.999852   \n",
+       "\n",
+       "                     heatwave_index  is_weekend  is_peak_hour  is_holiday  \\\n",
+       "timestamp                                                                   \n",
+       "2019-01-01 00:00:00             0.0           0             0           1   \n",
+       "2019-01-01 00:15:00             0.0           0             0           1   \n",
+       "2019-01-01 00:30:00             0.0           0             0           1   \n",
+       "2019-01-01 00:45:00             0.0           0             0           1   \n",
+       "2019-01-01 01:00:00             0.0           0             0           1   \n",
+       "\n",
+       "                     is_pre_holiday  is_post_holiday   net_load_mw  \n",
+       "timestamp                                                           \n",
+       "2019-01-01 00:00:00             0.0              0.0  19288.000000  \n",
+       "2019-01-01 00:15:00             0.0              0.0  19058.000000  \n",
+       "2019-01-01 00:30:00             0.0              0.0  18924.666667  \n",
+       "2019-01-01 00:45:00             0.0              0.0  18886.666667  \n",
+       "2019-01-01 01:00:00             0.0              0.0  18847.333333  \n",
+       "\n",
+       "[5 rows x 70 columns]"
+      ]
+     },
+     "execution_count": 44,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 45,
+   "id": "d7c4e66d",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "date                    0\n",
+       "clock_time              0\n",
+       "holiday_name       101760\n",
+       "season                  0\n",
+       "day_of_week             0\n",
+       "                    ...  \n",
+       "is_peak_hour            0\n",
+       "is_holiday              0\n",
+       "is_pre_holiday          0\n",
+       "is_post_holiday         0\n",
+       "net_load_mw             0\n",
+       "Length: 70, dtype: int64"
+      ]
+     },
+     "execution_count": 45,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "grid_15min.isna().sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 46,
+   "id": "5a4a023a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Remaining NaNs in holiday_name: 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "grid_15min['holiday_name'] = grid_15min['holiday_name'].fillna('No Holiday')\n",
+    "\n",
+    "print(f\"Remaining NaNs in holiday_name: {grid_15min['holiday_name'].isna().sum()}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 47,
+   "id": "cfaf438c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Save the final preprocessed dataset\n",
+    "grid_15min.to_csv('grid_data_final_preprocessed_15min.csv', index=False)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "base",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

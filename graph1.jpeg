@@ -1,0 +1,28 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/home";
+import DatasetOverview from "./pages/datasetOverview";
+import Impact from "./pages/Impact";
+import Insight from "./pages/insight";
+import Alert from "./pages/alert";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/dataset" element={<DatasetOverview />} />
+        <Route path="/Impact" element={<Impact />} />
+        <Route path="/insight" element={<Insight />} />
+        <Route path="/alert" element={<Alert />} />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
+  );
+}
+
+export default App;

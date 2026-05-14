@@ -1,0 +1,124 @@
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+import joblib
+import pandas as pd
+import numpy as np
+from tensorflow.keras.models import load_model
+
+app = Flask(__name__)
+CORS(app)
+
+# ===== LOAD TRAINED FILES =====
+gmm = joblib.load(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\cluster\stress_gmm.pkl")
+scaler = joblib.load(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\cluster\stress_scaler.pkl")
+state_map = joblib.load(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\cluster\stress_state_map.pkl")
+features = joblib.load(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\cluster\stress_features.pkl")
+stress_labels = joblib.load(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\cluster\stress_labels.pkl")
+
+
+@app.route("/impact", methods=["POST"])
+def predict():
+    try:
+        data = request.json
+
+        X = np.array([[data[f] for f in features]])
+
+        X_scaled = scaler.transform(X)
+        cluster = int(gmm.predict(X_scaled)[0])
+
+        stress_value = state_map[cluster]
+        stress_label = stress_labels[cluster]
+
+        return jsonify({
+            "cluster": cluster,
+            "stress_value": stress_value,
+            "impact_label": stress_label.replace("Stress", "Impact")
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+model = load_model(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\forecasting based anomaly detection\lstm_model.keras")
+
+with open(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\forecasting based anomaly detection\scalers.pkl", "rb") as f:
+    scalers = joblib.load(f)
+
+scaler_X = scalers["scaler_X"]
+scaler_y = scalers["scaler_y"]
+SEQ_LENGTH = scalers["seq_length"]
+feature_cols = scalers["feature_cols"]
+
+df = pd.read_csv(
+    r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\data\forecasting_feature_set.csv"
+)
+
+import pickle
+with open(r"C:\Users\hitan\OneDrive\Desktop\energy-project\energy-dashboard\public\code\forecasting based anomaly detection\early_warning_config.pkl", "rb") as f:
+    config = pickle.load(f)
+
+@app.route("/lstm-latest", methods=["POST"])
+def lstm_user_predict():
+    try:
+        data = request.get_json()   
+
+        if not data:
+            return jsonify({"error": "No JSON received"}), 400
+
+        print("DATA RECEIVED:", data)  
+
+        recent = df.tail(SEQ_LENGTH - 1).copy()
+
+        user_row = recent.iloc[-1].copy()
+
+        temp = float(data.get("temp", 0))
+        humidity = float(data.get("humidity", 0))
+        demand = float(data.get("demand", 0))
+        solar = float(data.get("solar", 0))
+        wind = float(data.get("wind", 0))
+        hour = float(data.get("hour", 12))
+
+        user_row["temp_c"] = temp
+        user_row["humidity_pct"] = humidity
+        user_row["demand_avg_mw"] = demand
+        user_row["solar_gen_mw"] = solar
+        user_row["wind_gen_mw"] = wind
+        user_row["hour_sin"] = np.sin(2 * np.pi * hour / 24)
+        user_row["hour_cos"] = np.cos(2 * np.pi * hour / 24)
+
+        sequence = pd.concat([recent, pd.DataFrame([user_row])])
+
+        X = sequence[feature_cols].values
+        X_scaled = scaler_X.transform(X)
+
+        X_seq = X_scaled.reshape(1, SEQ_LENGTH, len(feature_cols))
+
+        pred_scaled = model.predict(X_seq)
+        predicted = scaler_y.inverse_transform(pred_scaled)[0][0]
+
+        actual = float(user_row.get("net_load_mw", predicted))
+        error = actual - predicted
+
+        abs_err = abs(error)
+
+        if abs_err >= config["threshold_critical"]:
+            alert = "CRITICAL"
+        elif abs_err >= config["threshold_warning"]:
+            alert = "WARNING"
+        elif abs_err >= config["threshold_watch"]:
+            alert = "WATCH"
+        else:
+            alert = "NORMAL"
+
+        return jsonify({
+            "actual": round(actual, 2),
+            "predicted": round(float(predicted), 2),
+            "error": round(float(error), 2),
+            "alert": alert
+        })
+
+    except Exception as e:
+        print("ERROR:", e)   
+        return jsonify({"error": str(e)}), 500
+
+if __name__ == "__main__":
+    app.run(debug=True)
